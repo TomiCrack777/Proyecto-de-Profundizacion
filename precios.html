@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mueblex - Muebles de Diseño</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <header>
+        <h1>Mueblex</h1>
+        <nav>
+            <ul>
+                <li><a href="#catalogo">Catálogo</a></li>
+                <li><a href="#precios">Precios</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="intro">
+        <div class="intro-box">
+            <h2>Muebles de diseño a tu medida</h2>
+            <p>Calidad, confort y estilo para tu hogar.</p>
+            <p>Explora nuestro catálogo y descubre cómo transformar tus espacios.</p>
+        </div>
+    </section>
+
+    <section id="catalogo">
+        <h2 style="text-align:center;">Catálogo de productos</h2>
+        <div class="productos">
+            <article>
+                <img src="sillon.jpg" alt="Sillón moderno">
+                <h3>Sillón Moderno</h3>
+            </article>
+            <article>
+                <img src="mesa.jpg" alt="Mesa de comedor">
+                <h3>Mesa de Comedor</h3>
+            </article>
+            <article>
+                <img src="estanteria.jpg" alt="Estantería de madera">
+                <h3>Estantería de Madera</h3>
+            </article>
+        </div>
+    </section>
+
+    <section id="precios">
+        <h2>Lista de Precios</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Producto</th>
+                    <th>Precio</th>
+                    <th>Cantidad</th>
+                    <th>Comprar</th>
+                </tr>
+            </thead>
+            <tbody id="tabla-precios">
+            </tbody>
+        </table>
+        <p>Total: <span id="total">$0</span></p>
+        <button onclick="mostrarPrecios()">Mostrar precios</button>
+    </section>
+
+    <section id="contacto">
+        <h2>Contacto</h2>
+        <form>
+            <label>Nombre:
+                <input type="text" name="nombre" required>
+            </label>
+            <label>Email:
+                <input type="email" name="email" required>
+            </label>
+            <label>Mensaje:
+                <textarea name="mensaje" required></textarea>
+            </label>
+            <button type="submit">Enviar</button>
+        </form>
+    </section>
+
+
+    <script>
+        function mostrarPrecios() {
+            const precios = [
+                { producto: 'Sillón Moderno', precio: 500000 },
+                { producto: 'Mesa de Comedor', precio: 300000 },
+                { producto: 'Estantería de Madera', precio: 200000 }
+            ];
+
+            const tabla = document.getElementById('tabla-precios');
+            tabla.innerHTML = '';
+
+            precios.forEach((item, index) => {
+                tabla.innerHTML += `
+                    <tr>
+                        <td>${item.producto}</td>
+                        <td>$${item.precio.toLocaleString()}</td>
+                        <td><input type="number" id="cantidad-${index}" value="1" min="1"></td>
+                        <td><input type="checkbox" id="comprar-${index}" onchange="calcularTotal()"></td>
+                    </tr>
+                `;
+            });
+        }
+
+        function calcularTotal() {
+            const precios = [500000, 300000, 200000];
+            let total = 0;
+
+            precios.forEach((precio, index) => {
+                const comprar = document.getElementById(`comprar-${index}`);
+                const cantidad = document.getElementById(`cantidad-${index}`);
+
+                if (comprar && comprar.checked) {
+                    total += precio * (parseInt(cantidad.value) || 0);
+                }
+            });
+
+            document.getElementById('total').textContent = `$${total.toLocaleString()}`;
+        }
+    </script>
+</body>
+</html>
